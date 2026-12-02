@@ -8,6 +8,11 @@ jobs:
   test:
     timeout-minutes: 60
     runs-on: ubuntu-latest
+    env:
+      BASE_URL: ${{ secrets.BASE_URL }}
+      USERNAME: ${{ secrets.TEST_USERNAME }}
+      PASSWORD: ${{ secrets.TEST_PASSWORD }}
+      API_BASE_URL: ${{ secrets.API_BASE_URL }}
     steps:
     - uses: actions/checkout@v7
     - uses: actions/setup-node@v7
