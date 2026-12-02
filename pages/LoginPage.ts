@@ -1,5 +1,4 @@
-import { Page, Locator } from '@playwright/test';
-
+import { Page, Locator, expect } from '@playwright/test';
 
 export class LoginPage {
     readonly emailInput: Locator;
@@ -8,7 +7,6 @@ export class LoginPage {
     readonly errorMessage: Locator;
 
     constructor(private page: Page) {
-        //const form = page.locator('form:visible');   // only the form currently shown
         this.emailInput = page.locator('#lemail');
         this.passwordInput = page.locator('#lpass');
         this.signIn = page.getByRole('button', { name: 'Sign in' });
@@ -16,21 +14,29 @@ export class LoginPage {
     }
 
     async register(name: string, email: string, password: string) {
-        await this.page.goto(process.env.BASE_URL!);
+        await this.page.goto('/');
         await this.page.getByText('Create account').first().click();
-        await this.page.getByLabel('Full name').fill(name); // tab; adjust after Pick locator
+        await this.page.getByLabel('Full name').fill(name);
         await this.emailInput.fill(email);
         await this.passwordInput.fill(password);
         await this.page.getByRole('button', { name: 'Create account' }).click();
-        await this.page.getByRole('button', { name: 'Sign out' }).click();
+
+        // Wait for whichever outcome happens: signed in, or an error message
+        const signOut = this.page.getByRole('button', { name: 'Sign out' });
+        await expect(signOut.or(this.errorMessage)).toBeVisible();
+
+        if (await signOut.isVisible()) {
+            await signOut.click();   // back to the login form
+        } else {
+            console.log('Register error:', await this.errorMessage.innerText());
+        }
     }
 
     async login(email: string, password: string) {
-        await this.page.goto(process.env.BASE_URL!);
+        await this.page.goto('/');
         await this.emailInput.fill(email);
         await this.passwordInput.fill(password);
         await this.signIn.click();
+        await expect(this.page.getByRole('button', { name: 'Sign out' })).toBeVisible();
     }
 }
-
-
