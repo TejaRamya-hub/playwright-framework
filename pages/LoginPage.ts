@@ -10,7 +10,7 @@ export class LoginPage {
         this.emailInput = page.locator('#lemail');
         this.passwordInput = page.locator('#lpass');
         this.signIn = page.getByRole('button', { name: 'Sign in' });
-        this.errorMessage = page.locator('.err');
+        this.errorMessage = page.locator('.err:not(:empty)').first();
     }
 
     async register(name: string, email: string, password: string) {
@@ -21,9 +21,9 @@ export class LoginPage {
         await this.passwordInput.fill(password);
         await this.page.getByRole('button', { name: 'Create account' }).click();
 
-        // Wait for whichever outcome happens: signed in, or an error message
+        // Wait for either outcome: signed in, or a non-empty error message
         const signOut = this.page.getByRole('button', { name: 'Sign out' });
-        await expect(signOut.or(this.errorMessage)).toBeVisible();
+        await expect(signOut.or(this.errorMessage).first()).toBeVisible();
 
         if (await signOut.isVisible()) {
             await signOut.click();   // back to the login form
