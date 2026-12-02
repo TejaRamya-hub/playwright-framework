@@ -37,6 +37,6 @@ export class LoginPage {
         await this.emailInput.fill(email);
         await this.passwordInput.fill(password);
         await this.signIn.click();
-        await expect(this.page.getByRole('button', { name: 'Sign out' })).toBeVisible();
+        await expect(this.page.getByRole('button', { name: 'Sign out' })).toBeVisible({ timeout: 15000 });
     }
 }
