@@ -38,6 +38,9 @@ test('Forgot password', async ({ page }) => {
 
  test('Wrong password shows an error', async () => {
     await loginPage.register(process.env.SHOP_NAME!,process.env.SHOP_EMAIL!, process.env.SHOP_PASSWORD!);
-    await loginPage.login(process.env.SHOP_EMAIL!, 'Dummy@test123');
+    await loginPage.submitCredentials(process.env.SHOP_EMAIL!, 'Dummy@test123');
+    await expect(loginPage.errorMessage).not.toBeEmpty();
     await expect(loginPage.errorMessage).toBeVisible();
+    
+
 });
