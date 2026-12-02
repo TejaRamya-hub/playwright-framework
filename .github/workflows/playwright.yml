@@ -20,13 +20,13 @@ jobs:
     - name: Run Playwright tests
       run: npx playwright test
       env:
-          BASE_URL: https://greenfold-market.netlify.app
-          API_URL: https://restful-booker.herokuapp.com
-          SHOP_NAME: ${{ secrets.SHOP_NAME }}
-          SHOP_EMAIL: ${{ secrets.SHOP_EMAIL }}
-          SHOP_PASSWORD: ${{ secrets.SHOP_PASSWORD }}
-          API_USER: ${{ secrets.API_USER }}
-          API_PASSWORD: ${{ secrets.API_PASSWORD }}
+        BASE_URL: https://greenfold-market.netlify.app
+        API_URL: https://restful-booker.herokuapp.com
+        SHOP_NAME: ${{ secrets.SHOP_NAME }}
+        SHOP_EMAIL: ${{ secrets.SHOP_EMAIL }}
+        SHOP_PASSWORD: ${{ secrets.SHOP_PASSWORD }}
+        API_USER: ${{ secrets.API_USER }}
+        API_PASSWORD: ${{ secrets.API_PASSWORD }}
     - uses: actions/upload-artifact@v7
       if: ${{ !cancelled() }}
       with:
