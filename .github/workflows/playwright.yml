@@ -8,11 +8,6 @@ jobs:
   test:
     timeout-minutes: 60
     runs-on: ubuntu-latest
-    env:
-      BASE_URL: ${{ secrets.BASE_URL }}
-      USERNAME: ${{ secrets.TEST_USERNAME }}
-      PASSWORD: ${{ secrets.TEST_PASSWORD }}
-      API_BASE_URL: ${{ secrets.API_BASE_URL }}
     steps:
     - uses: actions/checkout@v7
     - uses: actions/setup-node@v7
@@ -25,6 +20,14 @@ jobs:
       run: npx playwright install --with-deps
     - name: Run Playwright tests
       run: npx playwright test
+      env:
+          BASE_URL: https://greenfold-market.netlify.app
+          API_URL: https://restful-booker.herokuapp.com
+          SHOP_NAME: ${{ secrets.SHOP_NAME }}
+          SHOP_EMAIL: ${{ secrets.SHOP_EMAIL }}
+          SHOP_PASSWORD: ${{ secrets.SHOP_PASSWORD }}
+          API_USER: ${{ secrets.API_USER }}
+          API_PASSWORD: ${{ secrets.API_PASSWORD }}
     - uses: actions/upload-artifact@v7
       if: ${{ !cancelled() }}
       with:
