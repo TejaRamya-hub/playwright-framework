@@ -17,6 +17,9 @@ test('POST/booking creates a new booking', async ({ request }) => {
     const Payload = newBooking();
     const response = await request.post('/booking', { data: Payload });
     await expect(response.status()).toBe(200);
+    if (!response.ok()) {
+  throw new Error(`createBooking failed: ${response.status()} ${await response.text()}`);
+}
     const body = await response.json();
     expect(body.bookingid).toBeDefined();
     expect(body.booking.firstname).toBe(Payload.firstname);

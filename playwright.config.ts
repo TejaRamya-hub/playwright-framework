@@ -35,7 +35,7 @@ export default defineConfig({
 
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
     trace: 'on-first-retry',
-    headless: false,
+   headless: true
   },
 
     /* Configure projects for major browsers */
@@ -58,7 +58,7 @@ export default defineConfig({
     name: 'api',
     testMatch: '**/api/**/*.spec.ts',
     use: {
-      baseURL: process.env.API_URL,
+      baseURL: process.env.API_URL ?? 'https://restful-booker.herokuapp.com',
       extraHTTPHeaders: { Accept: 'application/json' },
     },
   },
